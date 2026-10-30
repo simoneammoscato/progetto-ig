@@ -3,19 +3,16 @@ import type { Artwork} from "./data/artworks-types";
 
 type GalleryProps = {
     artworks: Artwork[],
-    base_url: string
 }
 
-export default function Gallery({artworks, base_url}: GalleryProps) {
+export default function Gallery({artworks}: GalleryProps) {
     return (
         <div className='gallery'>
             {
                 artworks.map(a => <Card
                     key={a.id}
                     title={a.title}
-                    artist_display={a.artist_display}
-                    image_id={a.image_id}
-                    base_url={base_url}
+                    image_url = {a.image.url}
                 />)
             }
 

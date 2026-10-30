@@ -1,43 +1,45 @@
 import json
 import time
 import requests
+from src.utils.progressbar import progressBar
 
-URL = "https://api.artic.edu/api/v1/artworks/search?"
+URL = "https://openaccess-api.clevelandart.org/api/artworks/?"
 headers = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/50.0.2661.102 Safari/537.36'}
 
-query= {
-    "query" : {
-        "bool" : {
-            "filter" : [
-                {"term" : {"is_public_domain": True}},
-                {"match": {"category_ids": "PC-831"}}
-            ]
-        }
-    },
-    "fields":["id"]
+params = {
+    'highlight': '1',
+    'cc0': True,
+    'limit': 100,
+    'skip': 0
 }
 
 results = []
 page = 1
+partial=0
 
 while True:
-    r = requests.post(URL, params={"page":page, "limit": 100}, headers=headers, json=query, timeout=30)
+    r = requests.get(URL, headers=headers, params=params, timeout=30)
     r.raise_for_status()
 
     response = r.json()
 
-    data=response.get("data")
+    data=response['data']
 
     for artwork in data:
         artwork_id = artwork['id']
         results.append({"id": artwork_id})
+        partial+=1
+        progressBar(partial,response['info']['total'], 20)
 
-    if page>=response["pagination"]["total_pages"]:
+
+    if response['info']['total']<=params['skip']+params['limit']:
         break
 
-    page+=1
+    params['skip'] += 100
     time.sleep(1)
 
+filePath = "src/data/artworks-ids.json"
 
-with open("artworks-ids.json", "w", encoding="utf-8") as f:
+
+with open(filePath, "w", encoding="utf-8") as f:
     json.dump(results, f, ensure_ascii=False)
