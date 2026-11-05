@@ -9,11 +9,11 @@ const artworks: Artwork[] = rawdata
 function App () {
     return (
         <>
-        <header>Art Gallery</header>
+            <header>Art Gallery</header>
 
-        <main>
-            <Gallery artworks={artworks}/>
-        </main>
+            <main>
+                <Gallery artworks={artworks}/>
+            </main>
         </>
     )
 }
