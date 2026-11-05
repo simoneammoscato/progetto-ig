@@ -5,7 +5,8 @@ from src.utils.progressbar import progressBar
 import os
 
 
-URL = "https://openaccess-api.clevelandart.org/api/artworks/"
+artworkURL = "https://openaccess-api.clevelandart.org/api/artworks/"
+creatorURL = "https://openaccess-api.clevelandart.org/api/creators/"
 headers = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/50.0.2661.102 Safari/537.36'}
 
 
@@ -40,8 +41,9 @@ def extract(data):
         "creation_date": data["creation_date"],
         "creation_date_earliest": data["creation_date_earliest"],
         "creation_date_latest": data["creation_date_latest"],
-        "creators": list(map(lambda e: e['description'],data["creators"])),
+        "creator": {"id": data["creators"][0]["id"]} if data["creators"] else None,
         "culture": data["culture"],
+        "type": data["type"],
         "technique": data["technique"],
         "support_materials": data["support_materials"],
         "measurements": measurements,
@@ -57,8 +59,17 @@ def extract(data):
         "alternate_images": alt_images
     }
 
+
+def add_creator(artwork, creator):
+    artwork["creator"]["name"] =  creator["name"]
+    artwork["creator"]["nationality"] = creator["nationality"]
+    artwork["creator"]["birth_year"] = creator["birth_year"]
+    artwork["creator"]["death_year"] = creator["death_year"]
+    artwork["creator"]["description"] = creator["description"]
+    return artwork
+
 filePathRead = 'src/data/artworks-ids.json'
-filePathWrite = 'src/data/artworks.json'
+filePathWrite = 'src/data/artworks-with-creators.json'
 
 
 if not os.path.exists(filePathWrite) or os.path.getsize(filePathWrite)== 0:   
@@ -80,7 +91,7 @@ with open(filePathWrite, 'r+b') as f_write:
             for (i, artwork) in enumerate(artworks_ids):
                 id=artwork['id']
                 if id not in done:
-                    artwork_url = URL+str(id)
+                    artwork_url = artworkURL+str(id)
 
                     print('request ready')
                     r = requests.get(artwork_url, headers=headers, timeout=30)
@@ -89,6 +100,14 @@ with open(filePathWrite, 'r+b') as f_write:
 
                     response = r.json()
                     artwork = extract(response['data'])
+
+                    if artwork["creator"]:
+                        creator_url = creatorURL + str(artwork["creator"]["id"])
+                        r_creator = requests.get(creator_url, headers=headers, timeout=30)
+                        r_creator.raise_for_status()
+
+                        response_creator = r_creator.json()
+                        artwork = add_creator(artwork, response_creator['data'])
 
                     f_write.seek(-1, os.SEEK_END)
                     if primo:
@@ -99,7 +118,7 @@ with open(filePathWrite, 'r+b') as f_write:
                 progressBar(i+1,len(artworks_ids),20)
                 primo = False
         except Exception as message:
-            print(message)
+            print(str(message))
         finally:
             f_write.close()
                 
