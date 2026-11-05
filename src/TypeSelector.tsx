@@ -10,7 +10,7 @@ export default function TypeSelector({types, onChange}: TypeSelectorProps) {
         <select name="types" onChange={(e) => onChange(e.target.value)}>
             {types.map((t) => {
                 return (
-                    <option>{t}</option>
+                    <option value={t}>{t}</option>
                 )
             })}
         </select>
