@@ -23,6 +23,7 @@ export default function Gallery({artworks}: GalleryProps) {
                         key={a.id}
                         title={a.title}
                         image_url = {a.image.url}
+                        otherInfo={a.creator ? a.creator.name : a.culture[0]}
                     />)
                 }
             </div>

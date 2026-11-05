@@ -1,9 +1,10 @@
 type CardProps = {
     title: string,
-    image_url?: string | null,
+    image_url: string | null,
+    otherInfo: string | null
 }
 
-export default function Card({title,image_url}: CardProps) {
+export default function Card({title,image_url,otherInfo}: CardProps) {
     return (
         <article className="card">
             <figure>
@@ -13,6 +14,7 @@ export default function Card({title,image_url}: CardProps) {
                 <div className="placeholder">No image</div>
                 }
                 <figcaption>{title}</figcaption>
+                <p>{otherInfo}</p>
             </figure>
         </article>
     );
