@@ -19,7 +19,8 @@ export type Artwork =  {
     early_education_description: string | null
     description: string,
     image: Image,
-    alternate_images: Image[]
+    alternate_images: Image[],
+    type: string,
 }
 
 
