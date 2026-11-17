@@ -7,12 +7,15 @@ type TypeSelectorProps = {
 
 export default function TypeSelector({types, onChange}: TypeSelectorProps) {
     return (
-        <select name="types" onChange={(e) => onChange(e.target.value)}>
-            {types.map((t) => {
-                return (
-                    <option value={t}>{t}</option>
-                )
-            })}
-        </select>
+        <label>
+            Type
+            <select name="types" onChange={(e) => onChange(e.target.value)}>
+                {types.map((t) => {
+                    return (
+                        <option value={t} key={t}>{t}</option>
+                    )
+                })}
+            </select>
+        </label>
     )
 }

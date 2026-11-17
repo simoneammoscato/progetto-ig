@@ -6,7 +6,8 @@ type SearchBoxProps = {
 
 export default function SearchBox({search, onChange}: SearchBoxProps) {
     return (
-        <>
+        <label>
+            Search by name or creator
             <input 
                 type="search" 
                 value={search}
@@ -17,6 +18,6 @@ export default function SearchBox({search, onChange}: SearchBoxProps) {
                     }
                 }}
             />
-        </>
+        </label>
     )
 }

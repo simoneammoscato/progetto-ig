@@ -7,10 +7,13 @@ type SortSelectorProps = {
 
 export default function SortSelector({orders, onChange}: SortSelectorProps) {
     return (
-        <select name="sort-by" id="" onChange={(e)=>onChange(e.currentTarget.value as SortKeys)}>
-            {orders.map((o) => {
-                return <option value={o}>{o}</option>
-                })}
-        </select>
+        <label>
+            Sort by
+            <select name="sort-by" id="" onChange={(e)=>onChange(e.currentTarget.value as SortKeys)}>
+                {orders.map((o) => {
+                    return <option value={o} key={o}>{o}</option>
+                    })}
+            </select>
+        </label>
     )
 }
