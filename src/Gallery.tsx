@@ -15,20 +15,20 @@ export type SortKeys = 'Relevance' | 'Title: A-Z' | 'Title: Z-A' | 'Date: Old-Ne
 
 export default function Gallery({artworks}: GalleryProps) {
     const [search, setSearch] = useState<string>('');
-    const [selectedType, setType] = useState<string>('All types');
+    const [type, setType] = useState<string>('All types');
     const [selectedOrder, setOrder] = useState<SortKeys>('Relevance')
     const orders: SortKeys[] = ['Relevance', 'Title: A-Z', 'Title: Z-A', 'Date: Old-New', 'Date: New-Old']
 
 
     const types = ['All types', ... new Set(artworks.flatMap((a) => a.type))];
     
-    const shown = searchFilter(artworks, search, selectedType);
+    const shown = searchFilter(artworks, search, type);
     const sorted = gallerySorter(shown, selectedOrder)
     return (
         <section>
             <div className="toolbar">
                 <SearchBox search={search} onChange={setSearch}/>
-                <TypeSelector types={types} selected={selectedType} onChange={setType} />
+                <TypeSelector types={types} selected={type} onChange={setType} />
                 <SortSelector orders={orders} onChange={setOrder} />
             </div>
 

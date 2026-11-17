@@ -46,3 +46,17 @@ img {
 .card figcaption { margin-top: 0.5rem; font-weight: 700; }
 .meta { margin: 0; color: #595959; font-size: 0.9rem; }
 .placeholder { display: grid; place-items: center; width: 100%; aspect-ratio: 2 / 3; border-radius: 0.25rem; color: #7f7f7f; background: #d9d9d9; }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.toolbar label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
