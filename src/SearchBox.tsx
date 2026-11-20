@@ -1,3 +1,4 @@
+import { useLanguage } from "./LanguageContext";
 
 type SearchBoxProps = {
     search: string;
@@ -5,9 +6,10 @@ type SearchBoxProps = {
 }
 
 export default function SearchBox({search, onChange}: SearchBoxProps) {
+    const {terms} = useLanguage()
     return (
         <label>
-            Search by name or creator
+            {terms.searchLabel}
             <input 
                 type="search" 
                 value={search}
