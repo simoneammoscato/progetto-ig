@@ -1,4 +1,4 @@
-import type { SortKeys } from "./Gallery"
+import type { SortKeys } from "./data/artworks-types"
 import { useLanguage } from "./LanguageContext"
 
 type SortSelectorProps = {
@@ -7,13 +7,13 @@ type SortSelectorProps = {
 }
 
 export default function SortSelector({orders, onChange}: SortSelectorProps) {
-    const {terms} = useLanguage()
+    const {ui, term} = useLanguage()
     return (
         <label>
-            {terms.sortLabel}
+            {ui.sortLabel}
             <select name="sort-by" id="" onChange={(e)=>onChange(e.currentTarget.value as SortKeys)}>
                 {orders.map((o) => {
-                    return <option value={o} key={o}>{o}</option>
+                    return <option value={o} key={o}>{term(o)}</option>
                     })}
             </select>
         </label>

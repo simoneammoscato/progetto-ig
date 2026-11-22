@@ -56,3 +56,5 @@ type Creator = {
     description: string,
     nationality: string | null
 }
+
+export type SortKeys = 'Relevance' | 'Title: A-Z' | 'Title: Z-A' | 'Date: Old-New' | 'Date: New-Old';

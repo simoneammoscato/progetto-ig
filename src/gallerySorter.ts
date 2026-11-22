@@ -1,5 +1,5 @@
 import type { Artwork } from "./data/artworks-types";
-import type { SortKeys } from "./Gallery";
+import type { SortKeys } from "./data/artworks-types";
 
 export default function gallerySorter(shown: Artwork[], sortOrder: SortKeys) {
     switch (sortOrder) {

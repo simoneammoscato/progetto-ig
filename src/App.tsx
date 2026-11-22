@@ -9,15 +9,15 @@ import type { Language } from './uiLanguage'
 const artworks: Artwork[] = rawdata
 
 function App () {
-  const {terms, language, setLanguage} = useLanguage()
+  const {ui, language, setLanguage} = useLanguage()
   return (
     <>
       <header>
         <h1>
-          {terms.title}
+          {ui.title}
         </h1>
         <label>
-          {terms.langSelector}
+          {ui.langSelector}
           <select name="language-selector" value={language} onChange={(e) => setLanguage(e.target.value as Language)}>
             <option value='en'>Eng</option>
             <option value="it">Ita</option>
