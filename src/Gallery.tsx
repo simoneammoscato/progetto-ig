@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Card from "./Card";
-import type { Artwork} from "./data/artworks-types";
+import type { Artwork, SortKeys} from "./data/artworks-types";
 import SearchBox from "./SearchBox";
 import searchFilter from "./searchFilter";
 import TypeSelector from "./TypeSelector";
@@ -11,7 +11,7 @@ type GalleryProps = {
     artworks: Artwork[],
 }
 
-export type SortKeys = 'Relevance' | 'Title: A-Z' | 'Title: Z-A' | 'Date: Old-New' | 'Date: New-Old'
+
 
 export default function Gallery({artworks}: GalleryProps) {
     const [search, setSearch] = useState<string>('');
@@ -20,15 +20,15 @@ export default function Gallery({artworks}: GalleryProps) {
     const orders: SortKeys[] = ['Relevance', 'Title: A-Z', 'Title: Z-A', 'Date: Old-New', 'Date: New-Old']
 
 
-    const types = ['All types', ... new Set(artworks.flatMap((a) => a.type))];
-    
+    const artworkTypes = [... new Set(artworks.flatMap((a) => a.type))];
+    console.log(artworkTypes)
     const shown = searchFilter(artworks, search, type);
     const sorted = gallerySorter(shown, selectedOrder)
     return (
         <section>
             <div className="toolbar">
                 <SearchBox search={search} onChange={setSearch}/>
-                <TypeSelector types={types} selected={type} onChange={setType} />
+                <TypeSelector types={artworkTypes} selected={type} onChange={setType} />
                 <SortSelector orders={orders} onChange={setOrder} />
             </div>
 

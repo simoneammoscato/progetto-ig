@@ -1,19 +1,27 @@
+import itTerms from './data/it.json'
 
-export const terms = {
+export const ui = {
   en: {
     title: 'Art Gallery',
     langSelector: 'Language',
     searchLabel: 'Search by title or creator',
     typeLabel: 'Type',
-    sortLabel: 'Sort by'
+    sortLabel: 'Sort by',
+    allTypes: 'All types'
   },
   it: {
     title: 'Galleria d’Arte',
     langSelector: 'Lingua',
     searchLabel: 'Cerca per titolo o artista',
     typeLabel: 'Tipo',
-    sortLabel: 'Ordina per'
+    sortLabel: 'Ordina per',
+    allTypes: 'Tutti i tipi'
   }
 };
 
-export type Language = 'en' | 'it';
+export type Language = keyof typeof ui;
+
+export const terms: Record<Language, Record<string, string>> = {
+  en: {},
+  it: itTerms.terms
+}

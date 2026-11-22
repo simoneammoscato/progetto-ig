@@ -6,10 +6,10 @@ type SearchBoxProps = {
 }
 
 export default function SearchBox({search, onChange}: SearchBoxProps) {
-    const {terms} = useLanguage()
+    const {ui} = useLanguage()
     return (
         <label>
-            {terms.searchLabel}
+            {ui.searchLabel}
             <input 
                 type="search" 
                 value={search}

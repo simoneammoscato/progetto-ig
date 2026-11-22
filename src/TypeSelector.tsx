@@ -8,14 +8,16 @@ type TypeSelectorProps = {
 
 
 export default function TypeSelector({types, onChange}: TypeSelectorProps) {
-  const {terms} = useLanguage()
+  const {ui, term, language} = useLanguage();
+  const sortedTypes = types.toSorted((a, b) => term(a).localeCompare(term(b),language))
   return (
     <label>
-      {terms.typeLabel}
+      {ui.typeLabel}
       <select name="types" onChange={(e) => onChange(e.target.value)}>
-        {types.map((t) => {
+        <option value='All types'>{ui.allTypes}</option>
+        {sortedTypes.map((t) => {
           return (
-            <option value={t} key={t}>{t}</option>
+            <option value={t} key={t}>{term(t)}</option>
           )
         })}
       </select>
