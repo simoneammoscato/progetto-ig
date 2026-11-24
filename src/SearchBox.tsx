@@ -1,4 +1,4 @@
-import { useLanguage } from "./LanguageContext";
+import { useLanguage } from "./language/LanguageContext";
 
 type SearchBoxProps = {
     search: string;

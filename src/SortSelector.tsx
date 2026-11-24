@@ -1,5 +1,5 @@
 import type { SortKeys } from "./data/artworks-types"
-import { useLanguage } from "./LanguageContext"
+import { useLanguage } from "./language/LanguageContext"
 
 type SortSelectorProps = {
     orders: SortKeys[],

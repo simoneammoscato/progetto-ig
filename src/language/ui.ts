@@ -1,5 +1,3 @@
-import itTerms from './data/it.json'
-
 export const ui = {
   en: {
     title: 'Art Gallery',
@@ -19,9 +17,4 @@ export const ui = {
   }
 };
 
-export type Language = keyof typeof ui;
 
-export const terms: Record<Language, Record<string, string>> = {
-  en: {},
-  it: itTerms.terms
-}

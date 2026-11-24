@@ -1,9 +1,9 @@
-import { useLanguage } from "./LanguageContext"
+import { useLanguage } from "./language/LanguageContext"
 
 type TypeSelectorProps = {
-    types: string[],
-    selected: string,
-    onChange: (s: string) => void,
+  types: string[],
+  selected: string,
+  onChange: (s: string) => void,
 }
 
 
