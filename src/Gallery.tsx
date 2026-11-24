@@ -6,6 +6,7 @@ import searchFilter from "./searchFilter";
 import TypeSelector from "./TypeSelector";
 import SortSelector from "./SortSelector";
 import gallerySorter from "./gallerySorter";
+import { useLanguage } from "./language/LanguageContext";
 
 type GalleryProps = {
     artworks: Artwork[],
@@ -18,6 +19,7 @@ export default function Gallery({artworks}: GalleryProps) {
     const [type, setType] = useState<string>('All types');
     const [selectedOrder, setOrder] = useState<SortKeys>('Relevance')
     const orders: SortKeys[] = ['Relevance', 'Title: A-Z', 'Title: Z-A', 'Date: Old-New', 'Date: New-Old']
+    const {localizeArtwork} = useLanguage()
 
 
     const artworkTypes = [... new Set(artworks.flatMap((a) => a.type))];
@@ -36,7 +38,7 @@ export default function Gallery({artworks}: GalleryProps) {
                 {
                     sorted.map(a => <Card
                         key={a.id}
-                        title={a.title}
+                        title={localizeArtwork(a).title}
                         image_url = {a.image.url}
                         otherInfo={a.creator ? a.creator.name : a.culture[0]}
                     />)

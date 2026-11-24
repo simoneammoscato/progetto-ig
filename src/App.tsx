@@ -2,8 +2,8 @@ import './App.css'
 import type { Artwork } from './data/artworks-types'
 import rawdata from './data/artworks.json'
 import Gallery from './Gallery'
-import { useLanguage } from './LanguageContext'
-import type { Language } from './uiLanguage'
+import { useLanguage } from './language/LanguageContext'
+import type { Language } from './language/ui'
 
 
 const artworks: Artwork[] = rawdata
