@@ -20,8 +20,20 @@ export function LanguageProvider({children}: {children: ReactNode}) {
 
   useEffect(() => localStorage.setItem('language', language), [language]);
 
-  const localizeArtwork = (a: Artwork): Artwork => 
-    ({ ...a, ...artworkTranslations[language][a.id] });
+  const localizeArtwork = (a: Artwork): Artwork => {
+    const tr = artworkTranslations[language][a.id];
+    if (!tr) return a;
+
+    const {creator, inscriptions, ...flat} = tr;
+
+    return {
+      ...a,
+      ...flat,
+      creator: creator && a.creator ? {...a.creator, ...creator} : a.creator,
+      inscriptions: inscriptions && a.inscriptions ? a.inscriptions.map((ins, i)=>({...ins, ...inscriptions[i]})) : a.inscriptions
+    };
+  };
+    
 
   return (
   <LanguageContext.Provider value={{language, setLanguage, ui: ui[language], term, localizeArtwork}}>
