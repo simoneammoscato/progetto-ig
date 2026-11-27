@@ -9,7 +9,7 @@ export type Artwork =  {
     creation_date_latest: number,
     creator: Creator | null,
     culture: string[],
-    techique?: string | null,
+    technique?: string | null,
     support_materials: Material[],
     measurments?: string | null,
     inscriptions: Inscription[] | null,
