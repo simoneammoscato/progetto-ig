@@ -1,14 +1,12 @@
 import './App.css'
-import type { Artwork } from './data/artworks-types'
-import rawdata from './data/artworks.json'
 import Gallery from './Gallery'
+import { useArtworks } from './hooks/useArtworks'
 import { useLanguage } from './language/LanguageContext'
 import type { Language } from './language/types'
 
 
-const artworks: Artwork[] = rawdata
-
 function App () {
+  const result = useArtworks();
   const {ui, language, setLanguage} = useLanguage()
   return (
     <>
@@ -26,7 +24,13 @@ function App () {
       </header>
 
       <main>
-        <Gallery artworks={artworks}/>
+        {result.status === 'loading' && <p>Sto caricando i dati dei pianeti…</p>}
+        {result.status === 'error' && (
+          <p role='alert'>
+            I dati dei pianeti non sono arrivati: {result.message}. Ricarica la pagina per riprovare.
+          </p>
+        )}
+        {result.status === 'ready' && <Gallery artworks={result.artworks}/> }
       </main>
     </>
   )

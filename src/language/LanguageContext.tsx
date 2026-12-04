@@ -1,9 +1,8 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { ui } from "./ui";
 import type { Artwork } from "../data/artworks-types";
-import { termsTranslations } from "./termsTranslations";
-import { artworkTranslations } from "./artworksTranslations";
 import type { Language } from "./types";
+import { useTranslations } from "../hooks/useTranslations";
 
 const LanguageContext = createContext<{
   language: Language, 
@@ -15,13 +14,15 @@ const LanguageContext = createContext<{
 
 export function LanguageProvider({children}: {children: ReactNode}) {
   const [language, setLanguage] = useState<Language>(localStorage.getItem('language') as Language ?? 'en');
+  
+  const {data, status} = useTranslations(language);
 
-  const term = (value: string) => termsTranslations[language][value] ?? value;
+  const term = (v: string) => data?.terms[v] ?? v;
 
   useEffect(() => localStorage.setItem('language', language), [language]);
 
   const localizeArtwork = (a: Artwork): Artwork => {
-    const tr = artworkTranslations[language][a.id];
+    const tr = data?.artworks[a.id];
     if (!tr) return a;
 
     const {creator, inscriptions, ...flat} = tr;
