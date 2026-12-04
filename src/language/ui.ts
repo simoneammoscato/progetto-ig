@@ -6,7 +6,13 @@ export const ui = {
     typeLabel: 'Type',
     sortLabel: 'Sort by',
     allTypes: 'All types',
-    backToTop: 'Back To Top'
+    backToTop: 'Back To Top',
+    loadingArtworks: 'Loading artworks…',
+    loadingTranslations: 'Loading translations…',
+    artworksError: 'Data did not arrive',
+    refresh: 'Refresh the page to retry',
+    translationError: 'Translations have not arrived',
+    retry: 'Retry'
   },
   it: {
     title: 'Galleria d’Arte',
@@ -15,7 +21,13 @@ export const ui = {
     typeLabel: 'Tipo',
     sortLabel: 'Ordina per',
     allTypes: 'Tutti i tipi',
-    backToTop: 'Torna su'
+    backToTop: 'Torna su',
+    loadingArtworks: 'Caricando le opere…',
+    loadingTranslations: 'Caricando le traduzioni…',
+    artworksError: 'I dati non sono arrivati',
+    refresh: 'Ricarica la pagina per riprovare',
+    translationError: 'Le traduzioni non sono arrivate',
+    retry: 'Riprova'
   }
 };
 
