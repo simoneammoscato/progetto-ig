@@ -1,22 +1,23 @@
 import { useEffect, useState } from "react";
 import type { Language, Translation } from "../language/types";
 
-type Status = "idle" | "loading" | "ready" | "error";
+export type TranslationsResult =  
+  | {status:"loading"} 
+  | {status:"ready", data: Translation | null} 
+  | {status:"error", message: string};
 
 export function useTranslations(language: Language) {
-  const [state, setState] = useState<{ data: Translation | null; status: Status }>({
-    data: null,
-    status: "idle",
-  });
+  const [state, setState] = useState<TranslationsResult>({status: "loading"});
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (language === "en") {
-      setState({ data: null, status: "idle" });
+      setState({ data: null, status: "ready" });
       return;
     }
 
     const controller = new AbortController();
-    setState({ data: null, status: "loading" });
+    setState({ status: "loading" });
 
     fetch(`/it.json`, { signal: controller.signal })
       .then((r) => {
@@ -25,11 +26,13 @@ export function useTranslations(language: Language) {
       })
       .then((data) => setState({ data, status: "ready" }))
       .catch((e) => {
-        if (e.name !== "AbortError") setState({ data: null, status: "error" });
+        if (e.name !== "AbortError") setState({ status: "error", message: e.message });
       });
 
     return () => controller.abort();
-  }, [language]);
+  }, [language, attempt]);
 
-  return state;
+  const retry = () => setAttempt((n) => n + 1);
+
+  return {...state, retry};
 }

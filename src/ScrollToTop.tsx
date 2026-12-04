@@ -14,7 +14,7 @@ export function ScrollToTop({targetRef}: ScrollToTopProps) {
     const element = targetRef.current;
     if (!element) return;
 
-    const handleScroll = () => {setShowButton(element.getBoundingClientRect().top < -300); console.log(element.getBoundingClientRect().top)};
+    const handleScroll = () => setShowButton(element.getBoundingClientRect().top < -300);
     
     handleScroll()
 
