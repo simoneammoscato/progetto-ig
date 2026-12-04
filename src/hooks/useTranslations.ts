@@ -19,7 +19,7 @@ export function useTranslations(language: Language) {
     const controller = new AbortController();
     setState({ status: "loading" });
 
-    fetch(`/it.json`, { signal: controller.signal })
+    fetch(`/${language}.json`, { signal: controller.signal })
       .then((r) => {
         if (!r.ok) throw new Error(r.statusText);
         return r.json() as Promise<Translation>;
@@ -32,7 +32,8 @@ export function useTranslations(language: Language) {
     return () => controller.abort();
   }, [language, attempt]);
 
-  const retry = () => setAttempt((n) => n + 1);
+  //In caso di errori, permette di richiamare l'hook e riprovare senza ricaricare la pagina
+  const retry = () => setAttempt((n) => n + 1); 
 
-  return {...state, retry};
+  return {result: state, retry};
 }
