@@ -12,7 +12,10 @@ export const ui = {
     artworksError: 'Data did not arrive',
     refresh: 'Refresh the page to retry',
     translationError: 'Translations have not arrived',
-    retry: 'Retry'
+    retry: 'Retry',
+    notFound: 'Page not found',
+    notFoundDescription: 'This address does not match any page in this application.',
+    backToHome: 'Back to the Gallery'
   },
   it: {
     title: 'Galleria d’Arte',
@@ -27,7 +30,10 @@ export const ui = {
     artworksError: 'I dati non sono arrivati',
     refresh: 'Ricarica la pagina per riprovare',
     translationError: 'Le traduzioni non sono arrivate',
-    retry: 'Riprova'
+    retry: 'Riprova',
+    notFound: 'Pagina non trovata',
+    notFoundDescription: 'Questo indirizzo non corrisponde a nessuna pagina di questa applicazione.',
+    backToHome: 'Torna alla Galleria'
   }
 };
 
