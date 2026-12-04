@@ -1,13 +1,13 @@
-import { createRef, useRef, useState } from "react";
-import Card from "./Card";
-import type { Artwork, SortKeys} from "./data/artworks-types";
-import SearchBox from "./SearchBox";
-import searchFilter from "./searchFilter";
-import TypeSelector from "./TypeSelector";
-import SortSelector from "./SortSelector";
-import gallerySorter from "./gallerySorter";
-import { useLanguage } from "./language/LanguageContext";
-import { ScrollToTop } from "./ScrollToTop";
+import { useRef, useState } from "react";
+import Card from "../Card";
+import type { Artwork, SortKeys} from "../data/artworks-types";
+import SearchBox from "../SearchBox";
+import searchFilter from "../searchFilter";
+import TypeSelector from "../TypeSelector";
+import SortSelector from "../SortSelector";
+import gallerySorter from "../gallerySorter";
+import { useLanguage } from "../language/LanguageContext";
+import { ScrollToTop } from "../ScrollToTop";
 
 
 type GalleryProps = {
