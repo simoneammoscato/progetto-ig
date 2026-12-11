@@ -16,7 +16,9 @@ export const ui = {
     notFound: 'Page not found',
     notFoundDescription: 'This address does not match any page in this application.',
     backToHome: 'Back to the Gallery',
-    reset: 'Reset filters'
+    reset: 'Reset filters',
+    shown: 'Shown artworks',
+    noShown: 'No artwork matches the search'
   },
   it: {
     title: 'Galleria d’Arte',
@@ -35,7 +37,9 @@ export const ui = {
     notFound: 'Pagina non trovata',
     notFoundDescription: 'Questo indirizzo non corrisponde a nessuna pagina di questa applicazione.',
     backToHome: 'Torna alla Galleria',
-    reset: 'Azzera filtri'
+    reset: 'Azzera filtri',
+    shown: 'Opere mostrate',
+    noShown: 'Nessuna opera corrisponde alla ricerca'
   }
 };
 
