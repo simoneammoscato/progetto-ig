@@ -58,6 +58,10 @@ export default function Gallery({artworks}: GalleryProps) {
         <TypeSelector types={artworkTypes} selected={type} onChange={(value) => setParam('type', value, 'All types')} />
         <SortSelector orders={orders} selected={sortOrder} onChange={(value) => setParam('order', value, 'Relevance')} />
         <button onClick={reset}>{ui.reset}</button>
+        {shown.length > 0 
+          ? <p>{ui.shown}: {shown.length}/{artworks.length}</p>
+          : <p>{ui.noShown}</p>
+        }
       </div>
 
       <ScrollToTop targetRef={galleryRef}/>
