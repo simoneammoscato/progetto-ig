@@ -8,7 +8,7 @@ import SortSelector from "../SortSelector";
 import gallerySorter from "../gallerySorter";
 import { useLanguage } from "../language/LanguageContext";
 import { ScrollToTop } from "../ScrollToTop";
-import { useSearchParams } from "react-router";
+import { NavLink, useSearchParams } from "react-router";
 
 
 type GalleryProps = {
@@ -51,6 +51,9 @@ export default function Gallery({artworks}: GalleryProps) {
     
   const shown = searchFilter(artworks, query, type);
   const sorted = gallerySorter(shown, sortOrder);
+
+  const nationalities = [...new Set(artworks.map((a) => a.creator?.nationality) )]
+  console.log(nationalities)
   return (
     <section ref={galleryRef}>
       <div className="toolbar">
@@ -70,12 +73,14 @@ export default function Gallery({artworks}: GalleryProps) {
         {
           sorted.map(a =>{ 
             const trad = localizeArtwork(a)
-            return (<Card
-              key={a.id}
-              title={trad.title}
-              image_url = {a.image.url}
-              otherInfo={trad.creator ? trad.creator.name : trad.culture[0]}
-            />)
+            return (
+              <NavLink key={a.id} to={`/artworks/${a.id}`} style={{textDecoration: "none", color: "inherit"}}>
+                <Card
+                title={trad.title}
+                image_url = {a.image.url}
+                otherInfo={trad.creator ? trad.creator.name : trad.culture[0]}
+                />
+              </NavLink>)
           })
         } 
       </div>

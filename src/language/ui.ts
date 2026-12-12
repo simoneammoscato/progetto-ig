@@ -18,7 +18,10 @@ export const ui = {
     backToHome: 'Back to the Gallery',
     reset: 'Reset filters',
     shown: 'Shown artworks',
-    noShown: 'No artwork matches the search'
+    noShown: 'No artwork matches the search',
+    description: 'Description',
+    didYouKnow: 'Did you know?',
+    inscriptions: 'Inscriptions'
   },
   it: {
     title: 'Galleria d’Arte',
@@ -39,7 +42,10 @@ export const ui = {
     backToHome: 'Torna alla Galleria',
     reset: 'Azzera filtri',
     shown: 'Opere mostrate',
-    noShown: 'Nessuna opera corrisponde alla ricerca'
+    noShown: 'Nessuna opera corrisponde alla ricerca',
+    description: 'Descrizione',
+    didYouKnow: 'Sapevi che?',
+    inscriptions: 'Inscrizioni'
   }
 };
 
