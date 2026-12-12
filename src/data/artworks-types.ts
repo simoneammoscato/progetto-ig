@@ -26,7 +26,7 @@ export type Artwork =  {
 
 type Inscription = {
     inscription: string |null,
-    insctiption_translation?: string | null,
+    inscription_translation?: string | null,
     inscription_remark: string | null,
     sortorder: number | null 
 }

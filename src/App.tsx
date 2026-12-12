@@ -4,6 +4,7 @@ import { useArtworks } from './hooks/useArtworks'
 import { useLanguage } from './language/LanguageContext'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { HomePage } from './pages/HomePage'
+import { ArtworkPage } from './pages/ArtworkPage'
 
 
 function App () {
@@ -20,6 +21,7 @@ function App () {
       {artworkResult.status === 'ready' && (
         <Routes>
           <Route path='/' element={<HomePage artworks={artworkResult.artworks} /> } />
+          <Route path='/artworks/:artworkId' element={<ArtworkPage artworks={artworkResult.artworks} />} />
           <Route path='*' element={<NotFoundPage />} />
         </Routes>
       ) }

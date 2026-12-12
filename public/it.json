@@ -32,7 +32,26 @@
     "Title: A-Z":"Titolo: A-Z",
     "Title: Z-A":"Titolo: Z-A",
     "Date: Old-New":"Data: Crescente",
-    "Date: New-Old":"Data: Decrescente"
+    "Date: New-Old":"Data: Decrescente",
+    "American":"Stati Uniti",
+    "French":"Francia",
+    "Dutch":"Olanda",
+    "German":"Germania",
+    "British":"Regno Unito",
+    "Netherlandish":"Paesi Bassi",
+    "Spanish":"Spagna",
+    "Flemish":"Fiandre",
+    "Chinese":"Cina",
+    "Greek":"Grecia",
+    "Russian":"Russia",
+    "Korean":"Corea",
+    "Swiss":"Svizzera",
+    "Japanese":"Giappone",
+    "Turkish":"Turchia",
+    "Norwegian":"Norvegia",
+    "Iranian":"Iran",
+    "Belgian":"Belgio",
+    "Italian":"Italia"
   },
   "artworks":{
     "102578":{
@@ -43,7 +62,7 @@
       "technique":"olio su tela",
       "find_spot":null,
       "did_you_know":"Chase e Wheeler collaborarono per raccogliere fondi destinati alla costruzione del piedistallo della Statua della Libertà.",
-      "description":"Dora Wheeler fu la prima allieva di Chase quando questi, tornato dagli studi all'estero a Monaco di Baviera, aprì a New York uno studio dedicato all'insegnamento. All'epoca pochi artisti americani accettavano donne come allieve private. Terminato il percorso di studi, Wheeler si unì alla madre nell'avvio di una fiorente impresa di decorazione, una delle prime attività del paese gestite interamente da donne. Per la ditta disegnò sontuosi tessuti, e l'arazzo in seta ricamata che riempie lo sfondo del ritratto richiama il suo interesse professionale. Il ritratto di Chase ottenne una medaglia d'oro a una mostra internazionale d'arte contemporanea a Munich nel 1883 e nello stesso anno fu esposto anche a Parigi. In un momento successivo il dipinto fu acquistato dalla stessa effigiata, che in seguito lo donò al museo.",
+      "description":"Dora Wheeler fu la prima allieva di Chase quando questi, tornato dagli studi all'estero a Monaco di Baviera, aprì a New York uno studio dedicato all'insegnamento. All'epoca pochi artisti americani accettavano donne come allieve private. Terminato il percorso di studi, Wheeler si unì alla madre nell'avvio di una fiorente impresa di decorazione, una delle prime attività del paese gestite interamente da donne. Per la ditta disegnò sontuosi tessuti, e l'arazzo in seta ricamata che riempie lo sfondo del ritratto richiama il suo interesse professionale. Il ritratto di Chase ottenne una medaglia d'oro a una mostra internazionale d'arte contemporanea a Monaco nel 1883 e nello stesso anno fu esposto anche a Parigi. In un momento successivo il dipinto fu acquistato dalla stessa effigiata, che in seguito lo donò al museo.",
       "early_education_description":null,
       "creator":{
         "name":"William Merritt Chase"
