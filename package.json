@@ -10,6 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "dompurify": "^3.5.1",
+    "html-react-parser": "^6.1.12",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-router": "^8.5.3"
