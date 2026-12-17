@@ -4,6 +4,8 @@ import { NotFoundPage } from "./NotFoundPage";
 import { useLanguage } from "../language/LanguageContext";
 import  DOMPurify from "dompurify";
 import parse from "html-react-parser"
+import "./ArtworkPage.css"
+
 
 type ArtworkPageProps = {
   artworks: Artwork[];
@@ -31,7 +33,7 @@ export function ArtworkPage({artworks}: ArtworkPageProps) {
       {artwork.creator 
         ? <em>{artwork.creator?.name}{artwork.creator.nationality ? `, ${term(artwork.creator.nationality)}` : ''} ({artwork.creation_date})</em>
         : <em>{artwork.culture} ({artwork.creation_date})</em>}
-      <article>
+      <article className="artwork-panel">
         <figure>
           {
             artwork.image ?

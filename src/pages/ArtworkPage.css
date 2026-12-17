@@ -1,0 +1,15 @@
+.artwork-panel {
+  display: grid;
+}
+
+.artwork-panel img {
+  position: sticky;
+  top: 1rem;
+}
+
+@media (min-width: 60rem) {
+  .artwork-panel {
+    grid-template-columns: 1.5fr 1fr;
+  }
+}
+
